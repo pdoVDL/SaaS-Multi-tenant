@@ -1,10 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
-import { getApiRateLimiter, tierLimiters } from '../rate-limit';
+import { enforceRateLimit, getApiRateLimiter, tierLimiters } from '../rate-limit';
 import { PLANS } from '../billing/plans';
 
 // Mock Redis connection
 vi.mock('../redis', () => ({
   redis: {},
+  redisConfigured: false,
 }));
 
 // Mock @upstash/ratelimit
@@ -53,5 +54,12 @@ describe('Billing-Aware Rate Limiting', () => {
     expect(nullLimiter).toBe(tierLimiters.free);
     expect(unknownLimiter).toBe(tierLimiters.free);
     expect(protoLimiter).toBe(tierLimiters.free);
+  });
+
+  it('should skip rate limiting when Redis credentials are unavailable', async () => {
+    const limiter = tierLimiters.free;
+
+    await expect(enforceRateLimit(limiter, 'user_1')).resolves.toBeUndefined();
+    expect(limiter.limit).not.toHaveBeenCalled();
   });
 });

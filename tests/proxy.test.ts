@@ -19,6 +19,7 @@ vi.mock('@sentry/nextjs', () => ({
 // Mock Redis lib
 vi.mock('../src/lib/redis', () => ({
   getApiKeyFromRedis: vi.fn(),
+  redisConfigured: true,
   redis: {
     get: vi.fn(),
   },

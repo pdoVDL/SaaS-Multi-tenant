@@ -20,7 +20,8 @@ export const sessions = pgTable("session", {
 	updatedAt: timestamp("updatedAt").notNull(),
 	ipAddress: text("ipAddress"),
 	userAgent: text("userAgent"),
-	userId: text("userId").notNull().references(() => users.id)
+	userId: text("userId").notNull().references(() => users.id),
+	activeOrganizationId: text("active_organization_id")
 });
 
 export const accounts = pgTable("account", {
@@ -138,6 +139,7 @@ export const invitations = pgTable("invitation", {
 	role: text("role"),
 	status: text("status").notNull(),
 	expiresAt: timestamp("expiresAt").notNull(),
+	createdAt: timestamp("created_at").notNull().defaultNow(),
 	inviterId: text("inviterId").notNull().references(() => users.id),
 	roleId: text("roleId"), // Custom dynamic role ID
 	metadata: text("metadata"), // For extra flexibility
@@ -356,7 +358,9 @@ export const twoFactors = pgTable("two_factor", {
 	secret: text("secret").notNull(),
 	backupCodes: text("backupCodes").notNull(),
 	userId: text("userId").notNull().references(() => users.id, { onDelete: 'cascade' }),
-	verified: boolean("verified").notNull().default(false)
+	verified: boolean("verified").notNull().default(false),
+	failedVerificationCount: integer("failed_verification_count").default(0),
+	lockedUntil: timestamp("locked_until")
 });
 
 export const billingUsage = pgTable("billing_usage", {

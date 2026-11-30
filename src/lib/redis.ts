@@ -1,9 +1,35 @@
 import { Redis } from "@upstash/redis";
+import { env } from "./env";
 
-export const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL || "",
-  token: process.env.UPSTASH_REDIS_REST_TOKEN || "",
-});
+const redisUrl = env.UPSTASH_REDIS_REST_URL;
+const redisToken = env.UPSTASH_REDIS_REST_TOKEN;
+
+export const redisConfigured = Boolean(redisUrl && redisToken);
+
+const redisRuntime = globalThis as typeof globalThis & {
+  __upstashMissingCredentialsWarned?: boolean;
+};
+
+if (!redisConfigured && !redisRuntime.__upstashMissingCredentialsWarned) {
+  console.warn(
+    "[Redis] Upstash credentials are missing; rate limiting is skipped and Redis requests fail immediately without network access."
+  );
+  redisRuntime.__upstashMissingCredentialsWarned = true;
+}
+
+export const redis =
+  redisUrl && redisToken
+    ? new Redis({
+        url: redisUrl,
+        token: redisToken,
+        retry: false,
+        signal: () => AbortSignal.timeout(1000),
+      })
+    : new Redis({
+        request: async () => {
+          throw new Error("Upstash Redis is not configured.");
+        },
+      });
 
 export interface ApiKeyData {
   orgId: string;

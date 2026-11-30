@@ -1,5 +1,5 @@
 import { Ratelimit } from '@upstash/ratelimit';
-import { redis } from './redis';
+import { redis, redisConfigured } from './redis';
 import { PLANS } from './billing/plans';
 
 /**
@@ -142,6 +142,8 @@ export async function enforceRateLimit(
   limiter: Ratelimit,
   identifier: string
 ): Promise<void> {
+  if (!redisConfigured) return;
+
   const { success, reset } = await limiter.limit(identifier);
   if (!success) {
     const retryAfterSeconds = Math.ceil((reset - Date.now()) / 1000);

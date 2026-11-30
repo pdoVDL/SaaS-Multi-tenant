@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import * as Sentry from '@sentry/nextjs';
 import { routing } from './i18n/routing';
-import { redis, getApiKeyFromRedis } from './lib/redis';
+import { redis, redisConfigured, getApiKeyFromRedis } from './lib/redis';
 import type { ApiKeyData } from './lib/redis';
 import { hashApiKey } from './lib/auth/api-key';
 import { getApiRateLimiter, authRateLimit } from './lib/rate-limit';
@@ -228,24 +228,26 @@ export async function proxy(request: NextRequest) {
           const identifier = `org_${keyData.orgId}`;
           const resolvedPlan = isThrottled ? 'free' : (orgData?.plan || keyData.plan || 'free');
           const limiter = getApiRateLimiter(resolvedPlan);
-          const { success, limit, remaining, reset } = await limiter.limit(identifier);
+          if (redisConfigured) {
+            const { success, limit, remaining, reset } = await limiter.limit(identifier);
 
-          if (!success) {
-            const responseBody = isThrottled
-              ? { error: 'Rate limit exceeded', message: 'This organization is under temporary security throttling due to abnormal activity.' }
-              : { error: 'Rate limit exceeded' };
+            if (!success) {
+              const responseBody = isThrottled
+                ? { error: 'Rate limit exceeded', message: 'This organization is under temporary security throttling due to abnormal activity.' }
+                : { error: 'Rate limit exceeded' };
 
-            return NextResponse.json(
-              responseBody,
-              {
-                status: 429,
-                headers: {
-                  'X-RateLimit-Limit': limit.toString(),
-                  'X-RateLimit-Remaining': remaining.toString(),
-                  'X-RateLimit-Reset': reset.toString(),
+              return NextResponse.json(
+                responseBody,
+                {
+                  status: 429,
+                  headers: {
+                    'X-RateLimit-Limit': limit.toString(),
+                    'X-RateLimit-Remaining': remaining.toString(),
+                    'X-RateLimit-Reset': reset.toString(),
+                  },
                 },
-              }
-            );
+              );
+            }
           }
 
           let isUserMfaEnabled = false;
@@ -479,7 +481,7 @@ export async function proxy(request: NextRequest) {
     // Optimization: Skip request cloning for auth and connector routes to prevent internal context loss
     if (pathname.startsWith('/api/auth') || pathname.startsWith('/api/connectors')) {
       console.log(`[Proxy-Auth] ${request.method} ${pathname} Cookies:`, request.cookies.getAll().map(c => `${c.name}=${c.value.substring(0, 10)}...`));
-      if (pathname.startsWith('/api/auth') && request.method === 'POST') {
+      if (redisConfigured && pathname.startsWith('/api/auth') && request.method === 'POST') {
         try {
           const { success, limit, remaining, reset } = await authRateLimit.limit(`ip_${ip}`);
           if (!success) {

@@ -36,6 +36,20 @@
       "when": 1779641169436,
       "tag": "0004_military_juggernaut",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796011687492,
+      "tag": "0005_real_sasquatch",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796011699321,
+      "tag": "0006_ambitious_gideon",
+      "breakpoints": true
     }
   ]
 }

@@ -26,8 +26,14 @@ const serverSchema = z.object({
     .regex(/^[0-9a-fA-F]+$/, "ENCRYPTION_KEY must be a valid hex string"),
 
   // Redis
-  UPSTASH_REDIS_REST_URL: z.string().url("UPSTASH_REDIS_REST_URL must be a valid URL"),
-  UPSTASH_REDIS_REST_TOKEN: z.string().min(1, "UPSTASH_REDIS_REST_TOKEN is required"),
+  UPSTASH_REDIS_REST_URL: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.string().url("UPSTASH_REDIS_REST_URL must be a valid URL").optional()
+  ),
+  UPSTASH_REDIS_REST_TOKEN: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.string().min(1, "UPSTASH_REDIS_REST_TOKEN is required").optional()
+  ),
 
   // Email (optional in dev)
   RESEND_API_KEY: z.string().optional(),
@@ -70,8 +76,6 @@ function validateEnv() {
     DATABASE_URL: z.string().optional().default("postgres://postgres:postgres@localhost:5432/saas_db"),
     BETTER_AUTH_SECRET: z.string().optional().default("dev-secret-change-me-in-prod"),
     ENCRYPTION_KEY: z.string().optional().default("0".repeat(64)),
-    UPSTASH_REDIS_REST_URL: z.string().optional().default("http://localhost:6379"),
-    UPSTASH_REDIS_REST_TOKEN: z.string().optional().default("dev-token"),
   });
 
   const schema = isProd ? serverSchema : devSchema;
