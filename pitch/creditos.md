@@ -1,9 +1,9 @@
 # Créditos
 
-- **Roteiro e documentação:** [nome]
-- **Gravação de tela:** [nome]
-- **Edição e animação:** [nome]
-- **Locução:** [nome ou ferramenta de voz sintética]
+- **Roteiro e documentação:** [pedro vinicius cardoso vidal]
+- **Gravação de tela:** [Ricardo Consort Marques Pereira]
+- **Edição e animação:** [Ricardo Consort Marques Pereira]
+- **Locução:** [Speechgen.io]
 - **Música:** [título, autor, licença]
 - **Projeto Gravity SaaS:** repositório bnd-sants/SaaS-Multi-tenant
-- **Ferramentas:** [editor de vídeo, gravador de tela, ferramentas de IA]
+- **Ferramentas:** [capcut, OBS Studio ,GEMINE]
