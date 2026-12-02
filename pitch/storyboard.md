@@ -25,26 +25,3 @@ Este storyboard descreve o vídeo **`1201.mp4`** como ele está: 3 min 05 s (185
 
 **Duração total:** 185 s (3 min 05 s).
 
-## Trechos simulados
-
-- Plano 10: a cobrança está em modo de teste (Stripe). A fala avisa, mas **não há selo "SIMULADO" na tela**.
-- Plano 9: o convite não gera um e-mail real no ambiente de desenvolvimento. Também não há selo na tela.
-
-## Pontos em que a imagem não acompanha a fala
-
-| Plano | O que a fala diz | O que aparece na tela |
-|---|---|---|
-| 10 | Que o sistema bloqueia a ação e mostra a janela de upgrade | A lista de membros com um banner; sem bloqueio nem janela de upgrade |
-| 12 | Testes automatizados com Playwright | A página de projetos (nenhuma imagem dos testes) |
-| 15 | Códigos de backup e lista de dispositivos | A política de 2FA e a exportação de log; sem códigos de backup nem dispositivos |
-| 16 | Cada cliente com domínio próprio | O formulário de exportação de log de auditoria (S3) |
-
-## Itens do storyboard original que não estão no vídeo
-
-- Título animado com o nome Gravity SaaS (a fala diz o nome, mas não há título na tela).
-- Rótulos da animação ("Dados isolados por organização").
-- Notificações em tempo real (SSE e Slack ou Discord).
-- Terminal com os testes do Playwright.
-- Slides "O que já verificamos / O que vamos medir" e roadmap.
-- Logo com o link do repositório e os créditos.
-- Convite final para conhecer o projeto.
