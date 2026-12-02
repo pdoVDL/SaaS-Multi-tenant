@@ -8,7 +8,7 @@
 | Resolução | 1920 × 1080 (16:9) |
 | Taxa de quadros | **[30 fps]** |
 | Taxa de bits (vídeo/áudio) | **[1080p]** |
-| Duração final | **[3:00]** |
+| Duração final | **[3:05]** |
 | Software de edição | **[capcut]** |
 | Gravação de tela | **[OBS studio]** |
 | Locução | **[voz sintética: ferramenta]** |
